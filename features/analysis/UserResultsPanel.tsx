@@ -16,15 +16,27 @@ function riskTone(value: number) {
 
 function friendlyFeatureName(feature: string) {
   const names: Record<string, string> = {
-    HighBP: "Tekanan darah",
-    HighChol: "Kolesterol",
+    HighBP: "Tekanan darah tinggi",
+    HighChol: "Kolesterol tinggi",
+    CholCheck: "Riwayat cek kolesterol",
+    BMI: "Indeks massa tubuh (BMI)",
+    Smoker: "Kebiasaan merokok",
+    Stroke: "Riwayat stroke",
+    HeartDiseaseorAttack: "Riwayat penyakit jantung",
+    PhysActivity: "Aktivitas fisik rutin",
+    Fruits: "Konsumsi buah harian",
+    Veggies: "Konsumsi sayur harian",
+    HvyAlcoholConsump: "Konsumsi alkohol berat",
+    AnyHealthcare: "Akses layanan kesehatan",
+    NoDocbcCost: "Kendala biaya berobat",
     GenHlth: "Kondisi kesehatan umum",
-    BMI: "Indeks massa tubuh",
-    Age: "Kelompok usia",
+    MentHlth: "Kesehatan mental (hari/bulan)",
+    PhysHlth: "Kesehatan fisik (hari/bulan)",
     DiffWalk: "Kesulitan berjalan",
-    PhysActivity: "Aktivitas fisik",
-    MentHlth: "Kesehatan mental",
-    PhysHlth: "Kesehatan fisik",
+    Sex: "Jenis kelamin",
+    Age: "Kelompok usia",
+    Education: "Tingkat pendidikan",
+    Income: "Tingkat pendapatan",
   };
   return names[feature] ?? feature;
 }

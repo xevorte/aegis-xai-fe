@@ -80,16 +80,27 @@ export default function TechnicalInsightsPage() {
 				(key) => !key.includes(":"),
 			)
 		: [];
-	const coreModelNames = modelKeys.filter(
-		(key) => key !== "ensemble_average",
-	);
+	const modelDisplayMap: Record<string, string> = {
+		logreg: "Logistic Regression",
+		rf: "Random Forest",
+		xgb: "XGBoost",
+		cnn1d: "1D-CNN",
+	};
+	const modelOrder = ["logreg", "rf", "xgb", "cnn1d"];
+	const coreModelNames = modelKeys
+		.filter((key) => key !== "ensemble_average")
+		.sort((a, b) => {
+			const ia = modelOrder.indexOf(a);
+			const ib = modelOrder.indexOf(b);
+			return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+		});
 	const hasEnsemble = modelKeys.includes("ensemble_average");
 	const modelCount =
 		coreModelNames.length ||
 		analysis?.conditions[conditionKeys[0]]?.models?.length ||
 		0;
 	const modelSummary = coreModelNames.length
-		? `${coreModelNames.join(" · ")}${hasEnsemble ? " · ensemble" : ""}`
+		? `${coreModelNames.map((k) => modelDisplayMap[k] ?? k).join(" · ")}${hasEnsemble ? " · ensemble" : ""}`
 		: "Mengikuti respons API";
 	const protocol = metrics?.metrics.protocol;
 	const splitSummary =

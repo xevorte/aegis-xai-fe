@@ -27,6 +27,7 @@ export type HealthPayload = {
 export type ModelPrediction = {
   model_name: string;
   risk_probability: number;
+  decision_threshold?: number;
   prediction?: string;
 };
 
@@ -38,6 +39,7 @@ export type FeatureContribution = {
 
 export type ExplainableAI = {
   xai_basis_model?: string;
+  base_value?: number | null;
   top_contributing_features: FeatureContribution[];
   narrative_recommendations: string[];
 };
@@ -72,6 +74,7 @@ export type ConditionBlock = {
   best_model?: ModelMetadata;
   consensus?: string;
   models?: ModelPrediction[];
+  baseline_prediction?: ModelPrediction;
   explainable_ai?: ExplainableAI;
 };
 
@@ -90,6 +93,7 @@ export type PredictLiteResponse = {
     consensus_voting: string;
   };
   model_predictions: ModelPrediction[];
+  baseline_prediction?: ModelPrediction;
 };
 
 export type PredictBestResponse = {
@@ -133,7 +137,12 @@ export type MetricsBlock = {
   confusion_labels?: string[];
 };
 
-export type MetricPair = { validation: MetricsBlock; test: MetricsBlock; cv?: Record<string, number | string | null> };
+export type MetricPair = {
+  validation: MetricsBlock;
+  test: MetricsBlock;
+  test_bootstrap_ci_95?: Record<string, [number, number]>;
+  cv?: Record<string, unknown>;
+};
 
 export type MetricsResponse = {
   status: string;
